@@ -6,7 +6,7 @@
     <title>Anil Indorkar | Senior Software Engineer</title>
     <meta
       name="description"
-      content="Professional profile of Anil Indorkar, a Senior Software Engineer with 18+ years of experience across .NET, AWS, distributed systems, SaaS and AI-native development."
+      content="Professional profile of Anil Indorkar, a Senior Software Engineer building software since 2008 across .NET, AWS, distributed systems, SaaS and AI-native development."
     />
     <meta
       name="keywords"
@@ -41,11 +41,13 @@
     <link rel="canonical" href="https://anilindorkar.github.io/beyond-the-resume/" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-    <link rel="stylesheet" href="styles.css" />
     <script>
       /* Resolve the colour theme before first paint so the page never flashes the wrong one. */
       (function () {
+        var root = document.documentElement;
         var theme = "light";
+        // Scroll-reveal styles only hide content when JavaScript is there to show it again.
+        root.classList.add("js");
         try {
           var stored = localStorage.getItem("theme-preference");
           if (stored === "light" || stored === "dark") {
@@ -56,17 +58,17 @@
         } catch (error) {
           // Storage blocked (private mode, sandboxed iframe): fall back to the light default.
         }
-        document.documentElement.dataset.theme = theme;
+        root.dataset.theme = theme;
       })();
     </script>
-    <script src="profile.js" defer></script>
-    <script src="script.js" defer></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Anil Indorkar",
         "jobTitle": "Senior Software Engineer",
+        "worksFor": { "@type": "Organization", "name": "Playlist" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Pune", "addressCountry": "IN" },
         "email": "ajindorkar@gmail.com",
         "url": "https://anilindorkar.github.io/beyond-the-resume/",
         "image": "https://anilindorkar.github.io/beyond-the-resume/og-image.png",
@@ -86,6 +88,1371 @@
         ]
       }
     </script>
+    <style>
+      /* -----------------------------------------------------------------------
+         Theme tokens. Light is the default; dark comes from the OS preference
+         (no explicit choice) or from data-theme set by the head script/toggle.
+      ----------------------------------------------------------------------- */
+      :root {
+        color-scheme: light;
+        --bg: #f7f9fc;
+        --bg-elevated: rgba(255, 255, 255, 0.82);
+        --bg-muted: #eef2f7;
+        --panel: rgba(255, 255, 255, 0.72);
+        --text: #0f172a;
+        --text-muted: #475569;
+        --heading: #020617;
+        --border: rgba(15, 23, 42, 0.12);
+        --accent: #0f766e;
+        --accent-soft: rgba(15, 118, 110, 0.12);
+        --accent-contrast: #ffffff;
+        --shadow: 0 16px 40px rgba(15, 23, 42, 0.07);
+        --banner-bg: #fef3c7;
+        --banner-text: #713f12;
+        --max-width: 1200px;
+        --header-offset: 5rem;
+        --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          color-scheme: dark;
+          --bg: #020617;
+          --bg-elevated: rgba(15, 23, 42, 0.9);
+          --bg-muted: #0b1120;
+          --panel: rgba(15, 23, 42, 0.78);
+          --text: #dbe4f0;
+          --text-muted: #94a3b8;
+          --heading: #f8fafc;
+          --border: rgba(148, 163, 184, 0.2);
+          --accent: #5eead4;
+          --accent-soft: rgba(94, 234, 212, 0.12);
+          --accent-contrast: #022c26;
+          --shadow: 0 20px 50px rgba(2, 6, 23, 0.45);
+          --banner-bg: rgba(120, 53, 15, 0.3);
+          --banner-text: #fde68a;
+        }
+      }
+
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #020617;
+        --bg-elevated: rgba(15, 23, 42, 0.9);
+        --bg-muted: #0b1120;
+        --panel: rgba(15, 23, 42, 0.78);
+        --text: #dbe4f0;
+        --text-muted: #94a3b8;
+        --heading: #f8fafc;
+        --border: rgba(148, 163, 184, 0.2);
+        --accent: #5eead4;
+        --accent-soft: rgba(94, 234, 212, 0.12);
+        --accent-contrast: #022c26;
+        --shadow: 0 20px 50px rgba(2, 6, 23, 0.45);
+        --banner-bg: rgba(120, 53, 15, 0.3);
+        --banner-text: #fde68a;
+      }
+
+      /* ----------------------------------------------------------------- Base */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: var(--header-offset);
+      }
+
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+          Arial, sans-serif;
+        background:
+          radial-gradient(circle at top left, rgba(15, 118, 110, 0.08), transparent 30%),
+          linear-gradient(to bottom, var(--bg), var(--bg));
+        color: var(--text);
+        line-height: 1.6;
+        min-height: 100vh;
+        min-height: 100dvh;
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(127, 127, 127, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(127, 127, 127, 0.05) 1px, transparent 1px);
+        background-size: 48px 48px;
+        -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), transparent 85%);
+        mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), transparent 85%);
+        pointer-events: none;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .nowrap {
+        white-space: nowrap;
+      }
+
+      .icon {
+        width: 1.05em;
+        height: 1.05em;
+        flex-shrink: 0;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.9;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+        border-radius: 0.35rem;
+      }
+
+      .skip-link {
+        position: absolute;
+        top: -100%;
+        left: 1rem;
+        z-index: 50;
+        padding: 0.75rem 1.1rem;
+        border-radius: 0 0 0.75rem 0.75rem;
+        background: var(--accent);
+        color: var(--accent-contrast);
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .skip-link:focus-visible {
+        top: 0;
+      }
+
+      .scroll-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 40;
+        width: 100%;
+        height: 3px;
+        background: var(--accent);
+        transform: scaleX(0);
+        transform-origin: 0 50%;
+        pointer-events: none;
+      }
+
+      .container {
+        width: min(var(--max-width), calc(100% - 2.5rem));
+        margin: 0 auto;
+      }
+
+      .section {
+        padding: 3rem 0;
+      }
+
+      .section-muted {
+        background: var(--bg-muted);
+      }
+
+      .section-accent {
+        position: relative;
+        isolation: isolate; /* keeps the neural canvas (z-index -1) above the section background */
+        overflow: hidden;
+        background:
+          linear-gradient(135deg, var(--bg-muted), transparent),
+          linear-gradient(180deg, rgba(15, 118, 110, 0.06), transparent 70%);
+      }
+
+      /* ------------------------------------------------- Header and navigation */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        -webkit-backdrop-filter: blur(18px);
+        backdrop-filter: blur(18px);
+        background: var(--bg);
+        background: color-mix(in srgb, var(--bg) 82%, transparent);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-shell,
+      .footer-shell,
+      .hero-actions,
+      .contact-links {
+        display: flex;
+        align-items: center;
+      }
+
+      .nav-shell,
+      .footer-shell {
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.75rem 0;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        text-decoration: none;
+      }
+
+      .brand-mark {
+        display: inline-grid;
+        place-items: center;
+        flex-shrink: 0;
+        width: 2.4rem;
+        height: 2.4rem;
+        border-radius: 0.8rem;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-weight: 700;
+        transition: transform 300ms var(--ease-out);
+      }
+
+      .brand:hover .brand-mark {
+        transform: rotate(-8deg) scale(1.06);
+      }
+
+      .brand-copy {
+        display: grid;
+        line-height: 1.35;
+      }
+
+      .brand-copy strong {
+        color: var(--heading);
+      }
+
+      .brand-copy span,
+      .site-nav a,
+      .footer-shell,
+      .hero-panel,
+      .education-card {
+        color: var(--text-muted);
+      }
+
+      .site-nav {
+        display: flex;
+        gap: 1.25rem;
+        flex-wrap: wrap;
+      }
+
+      .site-nav a {
+        position: relative;
+        text-decoration: none;
+        transition: color 160ms ease;
+      }
+
+      .site-nav a:hover,
+      .site-nav a:focus-visible,
+      .site-nav a[aria-current="true"] {
+        color: var(--heading);
+      }
+
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .icon-button {
+        display: inline-grid;
+        place-items: center;
+        flex-shrink: 0;
+        width: 2.6rem;
+        height: 2.6rem;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: var(--bg-elevated);
+        color: var(--heading);
+        font-size: 1rem;
+        cursor: pointer;
+        transition:
+          border-color 160ms ease,
+          transform 300ms var(--ease-out);
+      }
+
+      .icon-button:hover {
+        border-color: var(--accent);
+      }
+
+      .theme-toggle:active {
+        transform: rotate(180deg);
+      }
+
+      .nav-toggle {
+        display: none;
+      }
+
+      .nav-toggle-bars {
+        position: relative;
+        display: block;
+        width: 1.15rem;
+        height: 2px;
+        border-radius: 2px;
+        background: currentColor;
+      }
+
+      .nav-toggle-bars::before,
+      .nav-toggle-bars::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        border-radius: 2px;
+        background: currentColor;
+        transition: transform 180ms ease;
+      }
+
+      .nav-toggle-bars::before {
+        top: -6px;
+      }
+
+      .nav-toggle-bars::after {
+        top: 6px;
+      }
+
+      .nav-toggle[aria-expanded="true"] .nav-toggle-bars {
+        background: transparent;
+      }
+
+      .nav-toggle[aria-expanded="true"] .nav-toggle-bars::before {
+        transform: translateY(6px) rotate(45deg);
+      }
+
+      .nav-toggle[aria-expanded="true"] .nav-toggle-bars::after {
+        transform: translateY(-6px) rotate(-45deg);
+      }
+
+      /* ----------------------------------------------------------------- Hero */
+      .hero {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        padding: 2.5rem 0 2.75rem;
+      }
+
+      /* Slow-drifting glow behind the hero; purely decorative. */
+      .hero::after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        top: -14rem;
+        right: -10rem;
+        width: 38rem;
+        height: 38rem;
+        border-radius: 50%;
+        background: radial-gradient(circle, var(--accent-soft), transparent 65%);
+        animation: drift 16s ease-in-out infinite alternate;
+        pointer-events: none;
+      }
+
+      .hero-grid,
+      .section-grid,
+      .contact-shell {
+        display: grid;
+        gap: 2rem;
+      }
+
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: 2.5rem;
+        align-items: center;
+      }
+
+      .section-grid {
+        grid-template-columns: minmax(0, 19rem) minmax(0, 1fr);
+        gap: 1.5rem 3rem;
+        align-items: start;
+      }
+
+      .section-grid .section-intro {
+        margin-bottom: 0;
+      }
+
+      .hero-copy h1,
+      .section-intro h2 {
+        color: var(--heading);
+        letter-spacing: -0.03em;
+        text-wrap: balance;
+      }
+
+      .hero-copy h1 {
+        margin: 0 0 1rem;
+        font-size: clamp(2rem, 3.6vw, 3.1rem);
+        line-height: 1.1;
+        max-width: 22ch;
+      }
+
+      .hero-copy > *,
+      .hero-panel {
+        animation: fade-up 700ms var(--ease-out) both;
+      }
+
+      .hero-copy > :nth-child(2) {
+        animation-delay: 80ms;
+      }
+
+      .hero-copy > :nth-child(3) {
+        animation-delay: 160ms;
+      }
+
+      .hero-copy > :nth-child(4) {
+        animation-delay: 240ms;
+      }
+
+      .hero-panel {
+        animation-delay: 300ms;
+      }
+
+      .text-accent {
+        background: linear-gradient(90deg, var(--accent), var(--heading), var(--accent));
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: shimmer 6s linear infinite;
+      }
+
+      .lead {
+        font-size: 1.1rem;
+        max-width: 62ch;
+        margin: 0;
+      }
+
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin: 0 0 0.6rem;
+        color: var(--accent);
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        font-size: 0.76rem;
+        font-weight: 700;
+      }
+
+      .eyebrow .icon {
+        width: 1.15rem;
+        height: 1.15rem;
+      }
+
+      .hero-actions {
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        margin-top: 1.5rem;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.55rem;
+        min-height: 2.9rem;
+        padding: 0.75rem 1.3rem;
+        border-radius: 999px;
+        text-decoration: none;
+        font-weight: 600;
+        transition:
+          transform 200ms var(--ease-out),
+          border-color 160ms ease,
+          box-shadow 200ms ease;
+      }
+
+      .button:hover,
+      .button:focus-visible {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow);
+      }
+
+      .button .icon {
+        transition: transform 200ms var(--ease-out);
+      }
+
+      .button:hover .icon-arrow {
+        transform: translateX(3px);
+      }
+
+      .button-primary {
+        background: var(--heading);
+        color: var(--bg);
+      }
+
+      .button-secondary {
+        border: 1px solid var(--border);
+        background: var(--bg-elevated);
+      }
+
+      .button-secondary:hover {
+        border-color: var(--accent);
+      }
+
+      .hero-panel,
+      .timeline-item,
+      .expertise-card,
+      .project-card,
+      .education-card,
+      .ai-panel,
+      .achievement-card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 1.25rem;
+        box-shadow: var(--shadow);
+      }
+
+      .hero-panel,
+      .ai-panel {
+        padding: 1.5rem;
+      }
+
+      .hero-panel p {
+        margin: 0;
+      }
+
+      .hero-metrics {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(7rem, 100%), 1fr));
+        gap: 1rem;
+        margin: 1.25rem 0 0;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--border);
+      }
+
+      .hero-metrics > div {
+        display: grid;
+        align-content: space-between;
+      }
+
+      .hero-metrics dt,
+      .timeline-meta,
+      .metric-label,
+      .project-label {
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--text-muted);
+      }
+
+      .hero-metrics dd,
+      .metric-value {
+        margin: 0.3rem 0 0;
+        color: var(--heading);
+        font-size: 1.5rem;
+        font-weight: 700;
+        line-height: 1.2;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* ------------------------------------------------------------- Sections */
+      .section-intro {
+        margin-bottom: 1.5rem;
+      }
+
+      .section-intro h2 {
+        margin: 0;
+        font-size: clamp(1.55rem, 2.4vw, 2.15rem);
+        line-height: 1.15;
+        max-width: 46ch;
+      }
+
+      .prose {
+        display: grid;
+        gap: 1rem;
+        max-width: 72ch;
+      }
+
+      .prose p,
+      .timeline-content p,
+      .project-facts dd,
+      .ai-panel p,
+      .education-card p {
+        margin: 0;
+        color: var(--text-muted);
+      }
+
+      .achievement-grid,
+      .expertise-grid,
+      .project-grid {
+        display: grid;
+        gap: 1rem;
+        align-items: start;
+      }
+
+      .achievement-grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(15.5rem, 100%), 1fr));
+        align-items: stretch;
+      }
+
+      .achievement-card {
+        padding: 1rem 1.15rem;
+        border-top: 3px solid var(--accent);
+      }
+
+      /* Cards lift on hover. `translate` is used so it never fights the reveal `transform`. */
+      .timeline-item,
+      .expertise-card,
+      .project-card,
+      .achievement-card,
+      .education-card {
+        transition:
+          translate 220ms var(--ease-out),
+          border-color 220ms ease;
+      }
+
+      .timeline-item:hover,
+      .expertise-card:hover,
+      .project-card:hover,
+      .achievement-card:hover {
+        translate: 0 -3px;
+        border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+      }
+
+      .timeline {
+        position: relative;
+        display: grid;
+        gap: 1rem;
+      }
+
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 0.5rem;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: linear-gradient(var(--accent), var(--border) 40%);
+      }
+
+      /* Header (dates, company, role) left, detail right: half the height of a stacked card. */
+      .timeline-item {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+        gap: 0.75rem 2rem;
+        margin-left: 2rem;
+        padding: 1.35rem 1.5rem;
+      }
+
+      .timeline-item::before {
+        content: "";
+        position: absolute;
+        left: calc(-1.5rem - 0.45rem + 1px);
+        top: 1.6rem;
+        width: 0.9rem;
+        height: 0.9rem;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 0 0.3rem var(--accent-soft);
+      }
+
+      .timeline-item.is-current::before {
+        animation: pulse 2.4s ease-out infinite;
+      }
+
+      .timeline-header {
+        display: grid;
+        gap: 0.3rem;
+        align-content: start;
+      }
+
+      .timeline-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.3rem 1rem;
+      }
+
+      .meta-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+      }
+
+      .meta-item .icon,
+      .project-label .icon {
+        width: 0.95rem;
+        height: 0.95rem;
+        color: var(--accent);
+      }
+
+      .timeline-header h3,
+      .expertise-card h3,
+      .project-card h3,
+      .education-card h3 {
+        margin: 0;
+        color: var(--heading);
+        line-height: 1.3;
+      }
+
+      .expertise-card h3,
+      .education-card h3 {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-size: 1.05rem;
+      }
+
+      .expertise-card h3 .icon,
+      .education-card h3 .icon {
+        width: 1.3rem;
+        height: 1.3rem;
+        color: var(--accent);
+      }
+
+      .project-label {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+      }
+
+      .timeline-role {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--heading);
+        font-weight: 600;
+      }
+
+      .badge {
+        padding: 0.1rem 0.55rem;
+        border-radius: 999px;
+        background: var(--accent);
+        color: var(--accent-contrast);
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .detail-list,
+      .principle-list {
+        margin: 0.75rem 0 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 0.5rem;
+      }
+
+      .detail-list li,
+      .principle-list li {
+        position: relative;
+        padding-left: 1.2rem;
+      }
+
+      .detail-list li::before,
+      .principle-list li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.7rem;
+        width: 0.4rem;
+        height: 0.4rem;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+
+      .principle-list {
+        margin-top: 0;
+        grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+        gap: 0.9rem 2rem;
+      }
+
+      .principle-list li strong {
+        color: var(--heading);
+      }
+
+      .timeline-metrics {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 1rem;
+      }
+
+      .timeline-metrics span,
+      .tag-list span {
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 0.3rem 0.7rem;
+        background: var(--accent-soft);
+        color: var(--heading);
+        font-size: 0.86rem;
+        transition:
+          background 160ms ease,
+          border-color 160ms ease;
+      }
+
+      .tag-list span:hover {
+        border-color: var(--accent);
+      }
+
+      .expertise-grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+        align-items: stretch;
+      }
+
+      .project-grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(30rem, 100%), 1fr));
+        align-items: stretch;
+      }
+
+      .expertise-card {
+        padding: 1.25rem 1.35rem;
+      }
+
+      .project-card {
+        display: grid;
+        gap: 0.9rem;
+        align-content: start;
+        padding: 1.35rem 1.5rem;
+      }
+
+      .tag-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 0.85rem;
+      }
+
+      /* Facts sit two-up inside each project card instead of a single tall column. */
+      .project-facts {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+        gap: 0.9rem 1.25rem;
+        margin: 0;
+      }
+
+      .project-facts > div {
+        display: grid;
+        gap: 0.25rem;
+        align-content: start;
+      }
+
+      .project-facts dd {
+        margin: 0;
+        font-size: 0.95rem;
+      }
+
+      .education-card {
+        margin-top: 1.25rem;
+        padding: 1.1rem 1.25rem;
+      }
+
+      .education-card p {
+        margin-top: 0.3rem;
+        font-size: 0.92rem;
+      }
+
+      .contact-shell {
+        grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+        gap: 1.5rem 3rem;
+        align-items: center;
+      }
+
+      .contact-shell .section-intro {
+        margin-bottom: 0;
+      }
+
+      .contact-links {
+        justify-content: flex-end;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+      }
+
+      .site-footer {
+        border-top: 1px solid var(--border);
+      }
+
+      .banner {
+        padding: 1rem;
+        text-align: center;
+        background: var(--banner-bg);
+        color: var(--banner-text);
+      }
+
+      .timeline-tenure {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+      }
+
+      .role + .role {
+        margin-top: 1.1rem;
+        padding-top: 1.1rem;
+        border-top: 1px dashed var(--border);
+      }
+
+      .role-focus {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+      }
+
+      .role-dates {
+        margin-top: 0.1rem;
+        color: var(--text-muted);
+        font-size: 0.76rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .role-tech {
+        margin-top: 0.3rem;
+        color: var(--accent);
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+
+      .role > p {
+        margin-top: 0.5rem;
+      }
+
+      .education-card .cert-heading {
+        margin-top: 1rem;
+        padding-top: 0.9rem;
+        border-top: 1px solid var(--border);
+      }
+
+      .cert-list {
+        margin: 0.4rem 0 0;
+        padding-left: 1.1rem;
+        font-size: 0.92rem;
+      }
+
+      /* ------------------------------------------------------- AI companion */
+      .bot-row {
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+        margin-bottom: 1.1rem;
+      }
+
+      .bot {
+        width: 5.25rem;
+        height: 5.25rem;
+        flex-shrink: 0;
+        overflow: visible;
+        animation: bot-float 4s ease-in-out infinite;
+      }
+
+      .bot-shell {
+        fill: var(--bg-elevated);
+        stroke: var(--accent);
+        stroke-width: 3;
+      }
+
+      .bot-line {
+        stroke: var(--accent);
+        stroke-width: 3;
+        stroke-linecap: round;
+      }
+
+      /* The face screen stays dark in both themes so the glowing eyes always read. */
+      .bot-screen {
+        fill: #0b1120;
+      }
+
+      .bot-eye {
+        fill: #5eead4;
+      }
+
+      .bot-mouth {
+        fill: none;
+        stroke: #5eead4;
+        stroke-width: 3;
+        stroke-linecap: round;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+
+      .bot-antenna,
+      .bot-core {
+        fill: var(--accent);
+        animation: glow 1.8s ease-in-out infinite;
+      }
+
+      .bot-core {
+        animation-delay: 0.9s;
+      }
+
+      .bot-head {
+        transform-box: fill-box;
+        transform-origin: 50% 100%;
+        transition: transform 300ms var(--ease-out);
+      }
+
+      .bot:hover .bot-head {
+        transform: rotate(-8deg);
+      }
+
+      .bot-blink {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: blink 5s infinite;
+      }
+
+      .bot.is-talking .bot-mouth {
+        animation: talk 180ms ease-in-out infinite alternate;
+      }
+
+      .bot-bubble {
+        position: relative;
+        flex: 1;
+        min-height: 3.4rem;
+        margin: 0;
+        padding: 0.6rem 0.85rem;
+        border: 1px solid var(--border);
+        border-radius: 0.9rem;
+        background: #0b1120;
+        color: #dbe4f0;
+        font-family: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+        font-size: 0.82rem;
+        line-height: 1.5;
+      }
+
+      .bot-bubble::before {
+        content: "";
+        position: absolute;
+        left: -0.4rem;
+        top: 50%;
+        width: 0.8rem;
+        height: 0.8rem;
+        background: #0b1120;
+        border-left: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        transform: translateY(-50%) rotate(45deg);
+      }
+
+      .bot-prompt {
+        color: #5eead4;
+        font-weight: 700;
+      }
+
+      .bot-caret {
+        display: inline-block;
+        width: 0.5em;
+        height: 1em;
+        margin-left: 2px;
+        vertical-align: -0.15em;
+        background: #5eead4;
+        animation: caret 1s steps(1) infinite;
+      }
+
+      /* Neural network drawn behind the AI-native section. */
+      .neural-canvas {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+
+      @keyframes bot-float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-6px);
+        }
+      }
+
+      @keyframes blink {
+        0%,
+        92%,
+        100% {
+          transform: scaleY(1);
+        }
+        95% {
+          transform: scaleY(0.1);
+        }
+      }
+
+      @keyframes talk {
+        from {
+          transform: scaleY(0.3);
+        }
+        to {
+          transform: scaleY(1.6);
+        }
+      }
+
+      @keyframes glow {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.35;
+        }
+      }
+
+      @keyframes caret {
+        50% {
+          opacity: 0;
+        }
+      }
+
+      /* ----------------------------------------------------- Scroll reveal */
+      .js .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        transition:
+          opacity 650ms var(--ease-out) var(--delay, 0ms),
+          transform 650ms var(--ease-out) var(--delay, 0ms),
+          translate 220ms var(--ease-out),
+          border-color 220ms ease;
+      }
+
+      .js .reveal.is-visible {
+        opacity: 1;
+        transform: none;
+      }
+
+      @keyframes fade-up {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      @keyframes drift {
+        from {
+          transform: translate(0, 0) scale(1);
+        }
+        to {
+          transform: translate(-6rem, 4rem) scale(1.15);
+        }
+      }
+
+      @keyframes shimmer {
+        to {
+          background-position: 200% center;
+        }
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          box-shadow: 0 0 0 0.3rem var(--accent-soft);
+        }
+        50% {
+          box-shadow: 0 0 0 0.65rem transparent;
+        }
+      }
+
+      /* ------------------------------------------------------- Responsive */
+      @media (min-width: 901px) {
+        .site-nav a::after {
+          content: "";
+          position: absolute;
+          left: 0;
+          right: 0;
+          bottom: -0.35rem;
+          height: 2px;
+          border-radius: 2px;
+          background: var(--accent);
+          transform: scaleX(0);
+          transition: transform 220ms var(--ease-out);
+        }
+
+        .site-nav a:hover::after,
+        .site-nav a[aria-current="true"]::after {
+          transform: scaleX(1);
+        }
+      }
+
+      @media (max-width: 900px) {
+        .hero-grid,
+        .contact-shell,
+        .section-grid,
+        .timeline-item {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-grid {
+          gap: 1.5rem;
+        }
+
+        .contact-links {
+          justify-content: flex-start;
+        }
+
+        .nav-toggle {
+          display: inline-grid;
+        }
+
+        .site-nav {
+          position: absolute;
+          inset: 100% 0 auto;
+          display: grid;
+          gap: 0;
+          padding: 0.25rem 1rem 0.75rem;
+          background: var(--bg);
+          border-bottom: 1px solid var(--border);
+          box-shadow: var(--shadow);
+          visibility: hidden;
+          opacity: 0;
+          transform: translateY(-0.5rem);
+          transition:
+            opacity 160ms ease,
+            transform 160ms ease,
+            visibility 160ms ease;
+        }
+
+        .site-nav[data-open="true"] {
+          visibility: visible;
+          opacity: 1;
+          transform: none;
+        }
+
+        .site-nav a {
+          padding: 0.85rem 0.25rem;
+          border-bottom: 1px solid var(--border);
+        }
+
+        .site-nav a:last-child {
+          border-bottom: 0;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .container {
+          width: calc(100% - 1.75rem);
+        }
+
+        .section {
+          padding: 2.25rem 0;
+        }
+
+        .brand-copy span {
+          display: none;
+        }
+
+        .footer-shell {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .hero-panel,
+        .ai-panel,
+        .timeline-item,
+        .expertise-card,
+        .project-card {
+          padding: 1.15rem;
+        }
+
+        .timeline-item {
+          margin-left: 1.5rem;
+        }
+
+        .timeline::before {
+          left: 0.25rem;
+        }
+
+        .timeline-item::before {
+          left: calc(-1.25rem - 0.45rem + 1px);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+
+        .js .reveal {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      /* ---------------------------------------------------------------- Print */
+      @media print {
+        .site-header,
+        .skip-link,
+        .banner,
+        .scroll-progress {
+          display: none !important;
+        }
+
+        body {
+          background: #ffffff;
+          color: #000000;
+        }
+
+        body::before,
+        .hero::after {
+          display: none;
+        }
+
+        .js .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+
+        .bot-row,
+        .neural-canvas {
+          display: none !important;
+        }
+
+        .text-accent {
+          color: inherit;
+          background: none;
+        }
+
+        .container {
+          width: 100%;
+        }
+
+        .section {
+          padding: 1rem 0;
+        }
+
+        .section-muted,
+        .section-accent {
+          background: none;
+        }
+
+        .hero-panel,
+        .timeline-item,
+        .expertise-card,
+        .project-card,
+        .education-card,
+        .ai-panel,
+        .achievement-card {
+          border: 1px solid #cccccc;
+          box-shadow: none;
+          break-inside: avoid;
+          page-break-inside: avoid;
+        }
+
+        .timeline-metrics span,
+        .tag-list span {
+          background: none;
+          border: 1px solid #cccccc;
+        }
+      }
+    </style>
   </head>
   <body>
     <!--
@@ -213,6 +1580,7 @@
       </symbol>
     </svg>
 
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
     <a class="skip-link" href="#main-content">Skip to content</a>
     <noscript>
       <div class="banner">
@@ -263,25 +1631,26 @@
       </header>
 
       <main id="main-content">
-        <section class="hero section" aria-labelledby="hero-heading">
+        <section class="hero" aria-labelledby="hero-heading">
           <div class="container hero-grid">
             <div class="hero-copy">
               <p class="eyebrow">
                 <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sparkles" /></svg>
-                Professional profile
+                Senior Software Engineer · Playlist · Pune, India
               </p>
               <h1 id="hero-heading">
                 Building scalable software, cloud platforms and
-                <span class="nowrap">AI-powered</span> engineering workflows.
+                <span class="nowrap text-accent">AI-powered</span> engineering workflows.
               </h1>
               <p class="lead">
-                Senior Software Engineer with 18+ years of experience across .NET, AWS,
-                distributed systems, SaaS platforms and AI-native software development.
+                Hands-on Senior Software Engineer with <span data-years>18+</span> years of
+                experience across .NET, AWS, distributed systems, SaaS platforms and AI-native
+                software development.
               </p>
               <div class="hero-actions">
                 <a class="button button-primary" href="#experience">
                   View my experience
-                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right" /></svg>
+                  <svg class="icon icon-arrow" aria-hidden="true" focusable="false"><use href="#i-arrow-right" /></svg>
                 </a>
                 <a
                   class="button button-secondary"
@@ -295,6 +1664,32 @@
               </div>
             </div>
             <aside class="hero-panel" aria-label="Professional summary">
+              <!-- Decorative AI companion: eyes follow the pointer, the bubble types engineering status lines. -->
+              <div class="bot-row" aria-hidden="true">
+                <svg class="bot" id="bot" viewBox="0 0 120 120" focusable="false">
+                  <g class="bot-head">
+                    <line class="bot-line" x1="60" y1="16" x2="60" y2="30" />
+                    <circle class="bot-antenna" cx="60" cy="13" r="5" />
+                    <rect class="bot-shell" x="16" y="47" width="9" height="20" rx="3" />
+                    <rect class="bot-shell" x="95" y="47" width="9" height="20" rx="3" />
+                    <rect class="bot-shell" x="24" y="30" width="72" height="56" rx="18" />
+                    <rect class="bot-screen" x="33" y="40" width="54" height="36" rx="11" />
+                    <g id="bot-eyes">
+                      <g class="bot-blink">
+                        <ellipse class="bot-eye" cx="49" cy="56" rx="5" ry="6.5" />
+                        <ellipse class="bot-eye" cx="71" cy="56" rx="5" ry="6.5" />
+                      </g>
+                    </g>
+                    <path class="bot-mouth" d="M53 67 Q60 72 67 67" />
+                  </g>
+                  <rect class="bot-shell" x="38" y="90" width="44" height="22" rx="8" />
+                  <circle class="bot-core" cx="60" cy="101" r="4" />
+                </svg>
+                <p class="bot-bubble">
+                  <span class="bot-prompt">›</span>
+                  <span id="bot-text">Booting up…</span><span class="bot-caret"></span>
+                </p>
+              </div>
               <p>
                 I build dependable software systems, shape practical architecture and help teams
                 adopt better engineering workflows—from cloud-native SaaS delivery to emerging
@@ -313,8 +1708,9 @@
                 About
               </p>
               <h2 id="about-heading">
-                A career shaped by software delivery, architecture and engineering leadership.
+                A career shaped by hands-on delivery, architecture and team leadership.
               </h2>
+              <div class="education-card" id="education-card"></div>
             </div>
             <div class="prose" id="about-story"></div>
           </div>
@@ -341,8 +1737,8 @@
                 Experience
               </p>
               <h2 id="experience-heading">
-                Career progression from software engineering to leadership and back to hands-on
-                product engineering.
+                From software developer to team lead, principal engineer and engineering manager,
+                and back to hands-on product engineering.
               </h2>
             </div>
             <div class="timeline" id="experience-timeline"></div>
@@ -378,6 +1774,7 @@
         </section>
 
         <section class="section section-accent" id="ai-native" aria-labelledby="ai-native-heading">
+          <canvas class="neural-canvas" id="neural-canvas" aria-hidden="true"></canvas>
           <div class="container section-grid">
             <div class="section-intro">
               <p class="eyebrow">
@@ -410,20 +1807,7 @@
           </div>
         </section>
 
-        <section class="section section-muted" id="education" aria-labelledby="education-heading">
-          <div class="container section-grid">
-            <div class="section-intro">
-              <p class="eyebrow">
-                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cap" /></svg>
-                Education
-              </p>
-              <h2 id="education-heading">Academic foundation.</h2>
-            </div>
-            <div class="education-card" id="education-card"></div>
-          </div>
-        </section>
-
-        <section class="section" id="contact" aria-labelledby="contact-heading">
+        <section class="section section-muted" id="contact" aria-labelledby="contact-heading">
           <div class="container contact-shell">
             <div class="section-intro">
               <p class="eyebrow">
@@ -446,5 +1830,1024 @@
         </div>
       </footer>
     </div>
+
+    <script>
+      /* =====================================================================
+         Profile content: edit this object to change what the page says.
+      ===================================================================== */
+
+      const CAREER_START = new Date(2008, 0, 1);
+
+      /** Whole years completed since `start`, as of `now`. */
+      const yearsSince = (start, now = new Date()) => {
+        const anniversary = new Date(now.getFullYear(), start.getMonth(), start.getDate());
+        return now.getFullYear() - start.getFullYear() - (now < anniversary ? 1 : 0);
+      };
+
+      console.assert(yearsSince(CAREER_START, new Date(2026, 10, 28)) === 18, "yearsSince: Nov 2026");
+      console.assert(yearsSince(new Date(2008, 5, 1), new Date(2026, 4, 31)) === 17, "yearsSince: before anniversary");
+
+      const EXPERIENCE = `${yearsSince(CAREER_START)}+ years`;
+
+      const siteContent = {
+        heroMetrics: [
+          { label: "Experience", value: EXPERIENCE },
+          { label: "Active users", value: "10,000+" },
+          { label: "Organizations", value: "50+" }
+        ],
+        about: [
+          "My career has evolved from Software Developer to Team Lead, Principal Software Engineer, Associate Manager, Engineering Manager and now Senior Software Engineer—giving me a broad perspective on how software is designed, delivered and scaled.",
+          "Across that progression, I have stayed close to the craft: building SaaS and CRM capabilities, designing APIs and distributed systems, working with cloud infrastructure and improving engineering delivery in ways that are measurable and practical.",
+          "Today, my focus combines hands-on product engineering with AI-native development. I am particularly interested in reusable skill and workflow patterns, AI-assisted software delivery and using tooling such as Claude Code and SpecKit to make engineering work faster, clearer and more repeatable.",
+          "I am motivated by building products that make a real-world impact. Working on solutions that contribute to people’s health and wellness gives deep meaning to the work I do, and I care about mentoring engineers, growing leaders and building a strong engineering culture."
+        ],
+        achievements: [
+          { value: EXPERIENCE, label: "Software engineering experience" },
+          { value: "10,000+", label: "Active users supported" },
+          { value: "50+", label: "Organizations supported" },
+          { value: "3,000+", label: "Files processed per month" },
+          { value: "80%", label: "Billing error reduction" },
+          { value: "18%", label: "User satisfaction improvement" },
+          { value: "8", label: "Engineers led as Engineering Manager" },
+          { value: "Vista Hackathon 2020", label: "Best Engineering Team winner" }
+        ],
+        // Months are "YYYY-MM"; end: null means the role is ongoing. Newest company and role first.
+        experience: [
+          {
+            company: "Playlist",
+            location: "Pune, India",
+            roles: [
+              {
+                title: "Senior Software Engineer",
+                focus: "Shipping smarter experiences with Claude, SpecKit and GitHub automation",
+                start: "2025-04",
+                end: null,
+                tech: ["Claude Code", "SpecKit", "GitHub automation"],
+                summary:
+                  "Enabled smarter AI-assisted delivery by promoting reusable skill workflows, shipping features with SpecKit and building a support bot for common product queries.",
+                points: [],
+                outcomes: []
+              }
+            ]
+          },
+          {
+            company: "Mindbody",
+            location: "Pune, India",
+            roles: [
+              {
+                title: "Engineering Manager",
+                focus: "Cloud Solutions and Agile Delivery",
+                start: "2023-09",
+                end: "2025-03",
+                tech: ["C#", ".NET Core", "AWS", "Agile"],
+                summary: "",
+                points: [
+                  "Directed the development of scalable systems supporting thousands of users.",
+                  "Led a team of 8 engineers implementing backend solutions with C#, .NET Core and AWS.",
+                  "Adopted agile methodologies to make delivery faster and more predictable.",
+                  "Optimized cloud infrastructure while improving system reliability.",
+                  "Mentored team members in modern development practices."
+                ],
+                outcomes: [
+                  "+30% operational efficiency",
+                  "+18% user satisfaction",
+                  "−22% project delivery time",
+                  "−16% production defects",
+                  "−15% infrastructure cost",
+                  "+16% team productivity"
+                ]
+              },
+              {
+                title: "Associate Manager",
+                focus: "Cloud Infrastructure and Software Development",
+                start: "2022-09",
+                end: "2023-09",
+                tech: ["AWS", "Kubernetes", "C#", ".NET", "CI/CD"],
+                summary: "",
+                points: [
+                  "Led a team designing and deploying cloud-based solutions on AWS and Kubernetes.",
+                  "Managed the development and integration of scalable backend systems using C#, .NET and cloud technologies.",
+                  "Implemented CI/CD pipelines and guided the team in adopting cloud-first strategies.",
+                  "Oversaw project delivery and adherence to timelines."
+                ],
+                outcomes: ["−25% deployment time", "−15% infrastructure cost", "98% on-time delivery"]
+              },
+              {
+                title: "Principal Software Engineer",
+                focus: "System design, domain-driven design and microservices",
+                start: "2019-12",
+                end: "2022-09",
+                tech: ["DDD", "Microservices", "Docker", "Kubernetes", "AWS", "PostgreSQL"],
+                summary: "",
+                points: [
+                  "Designed and implemented scalable systems for 10,000+ active users.",
+                  "Developed backend solutions with C#, .NET Core and AWS, improving reliability and reducing downtime.",
+                  "Mentored engineers in adopting modern technologies.",
+                  "Optimized infrastructure while maintaining high performance and scalability."
+                ],
+                outcomes: [
+                  "10,000+ active users",
+                  "+30% operational efficiency",
+                  "+16% team productivity",
+                  "−15% infrastructure cost"
+                ]
+              }
+            ]
+          },
+          {
+            company: "Aloha Technology Pvt. Ltd.",
+            location: "Pune / Pimpri-Chinchwad",
+            roles: [
+              {
+                title: "Team Lead",
+                focus: "Software Development and Delivery",
+                start: "2009-07",
+                end: "2019-12",
+                tech: ["C#", "NodeJS", "Salesforce", "Silverlight", "Cloud"],
+                summary: "Delivered software solutions and IT services across multiple client projects.",
+                points: [
+                  "Managed multiple projects and gathered client requirements.",
+                  "Conducted technical analyses, resolved developer issues and performed code reviews.",
+                  "Coordinated QA testing, managed UAT builds and supported end-to-end product delivery."
+                ],
+                outcomes: [
+                  "95%+ client satisfaction",
+                  "−20% project turnaround",
+                  "98% sprint completion",
+                  "+15% code quality",
+                  "98% defect detection",
+                  "100% on-time UAT delivery",
+                  "−20% deployment errors"
+                ]
+              }
+            ]
+          },
+          {
+            company: "Mastermind Solution",
+            location: "Pune",
+            roles: [
+              {
+                title: "Software Developer",
+                focus: "",
+                start: "2008-01",
+                end: "2009-06",
+                tech: ["C#", ".NET", "SQL", "Windows Forms"],
+                summary: "A software solutions provider focused on healthcare management systems.",
+                points: [
+                  "Contributed to the design, development and maintenance of a comprehensive hospital management system."
+                ],
+                outcomes: []
+              }
+            ]
+          }
+        ],
+        expertise: [
+          {
+            title: "Cloud & Architecture",
+            icon: "cloud",
+            items: ["AWS", "Azure", "Aurora", "RDS", "Lambda", "SNS", "SQS", "Step Functions", "CloudWatch", "Microservices", "DDD"]
+          },
+          {
+            title: "Backend Engineering",
+            icon: "database",
+            items: ["C#", ".NET", "ASP.NET", "ASP.NET Core", "Web API", "Entity Framework", "PostgreSQL", "MS SQL"]
+          },
+          {
+            title: "AI & Developer Productivity",
+            icon: "sparkles",
+            items: ["AI-native development", "Claude", "Claude Code", "Claude Code subagents", "Claude Code hooks", "SpecKit", "AI-assisted workflows", "Python"]
+          },
+          {
+            title: "Frontend & APIs",
+            icon: "code",
+            items: ["React", "NodeJS", "GraphQL"]
+          },
+          {
+            title: "Engineering & DevOps",
+            icon: "branch",
+            items: ["Docker", "Kubernetes", "CI/CD", "TDD", "NUnit"]
+          },
+          {
+            title: "Collaboration & Delivery",
+            icon: "users",
+            items: ["Agile", "Scrum", "Stakeholder management", "Technical strategy", "Mentoring", "Hiring", "Team building"]
+          }
+        ],
+        featuredWork: [
+          {
+            title: "Lead Management Platform",
+            problem: "Support lead management needs for the wellness and fitness industry while improving growth, delivery and operational performance.",
+            contribution: "Led product and engineering delivery, guided the team, and balanced feature execution with scale, quality and infrastructure efficiency.",
+            scale: "Platform growth to 10,000+ active users with a team of 8 engineers.",
+            outcome: "Improved user satisfaction by 18%, improved delivery time by 22%, reduced production defects by 16% and lowered infrastructure costs by 15%."
+          },
+          {
+            title: "AI/ML Hackathon Project",
+            problem: "Explore how applied AI/ML could create practical business value inside the Vista portfolio.",
+            contribution: "Built an AI/ML engine using ML.NET as part of the Vista Hackathon 2020 effort.",
+            scale: "Delivered as a competitive hackathon project across Vista portfolio companies globally.",
+            outcome: "Won Best Engineering Team in Vista Hackathon 2020."
+          },
+          {
+            title: "Professional Education Platform",
+            problem: "Help organizations transition professional education and training experiences online.",
+            contribution: "Built and contributed to platform capabilities that supported online delivery at organizational scale.",
+            scale: "Supported 50+ organizations and reached 10,000+ learners.",
+            outcome: "Enabled large-scale online learning delivery for professional education and training."
+          },
+          {
+            title: "Telecom Operations Platform",
+            problem: "Improve telecom back-office operations while reducing billing errors in recurring file-based processing.",
+            contribution: "Built and contributed to a telecom and operations solution for processing business-critical files.",
+            scale: "Processed 3,000+ files per month.",
+            outcome: "Reduced billing errors by 80%."
+          }
+        ],
+        aiNative: {
+          summary:
+            "My current direction is centered on integrating AI into software delivery workflows in a practical way: shaping reusable skills, improving developer productivity and applying AI tools to real product and support problems.",
+          points: [
+            "AI-assisted development with a focus on engineering throughput and delivery quality",
+            "Hands-on use of Claude and Claude Code in day-to-day software workflows",
+            "Reusable AI skill and workflow patterns that make execution more consistent",
+            "SpecKit-driven ways of structuring implementation work",
+            "Internal support automation for common product queries"
+          ]
+        },
+        philosophy: [
+          { title: "Solve the real problem", text: "Start with the business and user need, then choose the right technical approach." },
+          { title: "Keep architecture simple and scalable", text: "Prefer designs that are understandable, maintainable and ready to grow." },
+          { title: "Measure outcomes", text: "Track engineering improvements in terms of quality, speed, scale and cost." },
+          { title: "Automate repetitive work", text: "Use tools and workflows to reduce manual effort and improve consistency." },
+          { title: "Keep learning", text: "Adapt to new technologies and delivery models without losing engineering discipline." },
+          { title: "Balance quality with impact", text: "Good engineering supports both technical integrity and business results." }
+        ],
+        education: {
+          degree: "Bachelor of Technology in Information Technology",
+          school: "Mahatma Gandhi Chitrakoot Gramodaya Vishwavidyalaya",
+          years: "2003–2007"
+        },
+        certifications: [
+          "What Is Generative AI?",
+          "Graph Developer – Associate",
+          "AWS Fundamentals: Going Cloud Native"
+        ],
+        contact: {
+          email: "ajindorkar@gmail.com",
+          linkedin: "https://www.linkedin.com/in/anil-indorkar/",
+          github: "https://github.com/anilindorkar"
+        }
+      };
+
+      /* =====================================================================
+         Rendering and behaviour.
+      ===================================================================== */
+
+      const THEME_STORAGE_KEY = "theme-preference";
+      const THEME_SEQUENCE = ["system", "dark", "light"];
+      const THEME_ICONS = { system: "◐", dark: "☾", light: "☀" };
+      const THEME_COLORS = { dark: "#020617", light: "#f7f9fc" };
+      const DESKTOP_QUERY = "(min-width: 901px)";
+      const DARK_SCHEME_QUERY = "(prefers-color-scheme: dark)";
+      const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const REVEAL_SELECTOR =
+        ".section-intro, .achievement-card, .timeline-item, .expertise-card, .project-card, .ai-panel, .principle-list li, .contact-links";
+      const SVG_NS = "http://www.w3.org/2000/svg";
+
+      const isExternalUrl = (href) => href.startsWith("https://") || href.startsWith("http://");
+
+      const createElement = (tagName, className, text) => {
+        const element = document.createElement(tagName);
+        if (className) element.className = className;
+        if (text !== undefined) element.textContent = text;
+        return element;
+      };
+
+      /** Builds an <svg><use href="#i-name"> reference into the inline sprite. */
+      const createIcon = (name) => {
+        const svg = document.createElementNS(SVG_NS, "svg");
+        // SVG elements need setAttribute; assigning .className does not work on them.
+        svg.setAttribute("class", "icon");
+        svg.setAttribute("aria-hidden", "true");
+        svg.setAttribute("focusable", "false");
+        const use = document.createElementNS(SVG_NS, "use");
+        use.setAttribute("href", `#i-${name}`);
+        svg.append(use);
+        return svg;
+      };
+
+      const createMetaItem = (iconName, text) => {
+        const item = createElement("span", "meta-item");
+        item.append(createIcon(iconName), createElement("span", "", text));
+        return item;
+      };
+
+      /** Returns the container for a section, or null (with a warning) when the markup changed. */
+      const mount = (id) => {
+        const element = document.getElementById(id);
+        if (!element) console.warn(`Skipping render: #${id} is not in the document.`);
+        return element;
+      };
+
+      /** MediaQueryList.addEventListener is unavailable on older Safari; fall back to addListener. */
+      const onMediaChange = (mediaQuery, handler) => {
+        if (typeof mediaQuery.addEventListener === "function") {
+          mediaQuery.addEventListener("change", handler);
+        } else if (typeof mediaQuery.addListener === "function") {
+          mediaQuery.addListener(handler);
+        }
+      };
+
+      const showContentError = () => {
+        if (document.querySelector(".banner[data-content-error]")) return;
+        const banner = createElement(
+          "div",
+          "banner",
+          "Profile content could not be loaded. Please refresh the page or contact ajindorkar@gmail.com."
+        );
+        banner.dataset.contentError = "true";
+        document.body.prepend(banner);
+      };
+
+      /** Counts a leading number ("10,000+", "18+ years", "80%") up from zero; other text is left alone. */
+      const countUp = (element) => {
+        const match = /^([\d,]+)(.*)$/.exec(element.textContent);
+        if (!match || REDUCED_MOTION.matches) return;
+        const target = Number(match[1].replace(/,/g, ""));
+        const suffix = match[2];
+        const started = performance.now();
+        const step = (now) => {
+          const progress = Math.min((now - started) / 1400, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          element.textContent = Math.round(target * eased).toLocaleString("en-US") + suffix;
+          if (progress < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      };
+
+      const renderHeroMetrics = (content) => {
+        const container = mount("hero-metrics");
+        if (!container) return;
+        container.replaceChildren(
+          ...content.heroMetrics.map((metric) => {
+            const wrapper = document.createElement("div");
+            wrapper.append(createElement("dt", "", metric.label), createElement("dd", "", metric.value));
+            return wrapper;
+          })
+        );
+      };
+
+      const renderAbout = (content) => {
+        const container = mount("about-story");
+        if (!container) return;
+        container.replaceChildren(...content.about.map((paragraph) => createElement("p", "", paragraph)));
+      };
+
+      const renderAchievements = (content) => {
+        const container = mount("achievement-grid");
+        if (!container) return;
+        container.replaceChildren(
+          ...content.achievements.map((achievement) => {
+            const article = createElement("article", "achievement-card");
+            article.append(
+              createElement("div", "metric-value", achievement.value),
+              createElement("div", "metric-label", achievement.label)
+            );
+            return article;
+          })
+        );
+      };
+
+      const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+      /** "2025-04" → { year, month }. null is an ongoing role, so it resolves to the current month. */
+      const parseMonth = (value, now = new Date()) => {
+        if (!value) return { year: now.getFullYear(), month: now.getMonth() + 1 };
+        const [year, month] = value.split("-").map(Number);
+        return { year, month };
+      };
+
+      const formatMonth = (value) => {
+        if (!value) return "Present";
+        const { year, month } = parseMonth(value);
+        return `${MONTHS[month - 1]} ${year}`;
+      };
+
+      /** LinkedIn-style tenure: the first and last month both count (Sep 2023 – Mar 2025 is "1 yr 7 mos"). */
+      const formatTenure = (start, end, now = new Date()) => {
+        const from = parseMonth(start, now);
+        const to = parseMonth(end, now);
+        const total = (to.year - from.year) * 12 + (to.month - from.month) + 1;
+        const years = Math.floor(total / 12);
+        const months = total % 12;
+        const parts = [];
+        if (years) parts.push(`${years} ${years === 1 ? "yr" : "yrs"}`);
+        if (months) parts.push(`${months} ${months === 1 ? "mo" : "mos"}`);
+        return parts.join(" ");
+      };
+
+      console.assert(formatTenure("2023-09", "2025-03") === "1 yr 7 mos", "tenure: Engineering Manager");
+      console.assert(formatTenure("2019-12", "2025-03") === "5 yrs 4 mos", "tenure: Mindbody overall");
+      console.assert(formatTenure("2009-07", "2019-12") === "10 yrs 6 mos", "tenure: Aloha");
+      console.assert(formatTenure("2025-04", null, new Date(2026, 10, 28)) === "1 yr 8 mos", "tenure: current role");
+
+      const renderRole = (role, showDates) => {
+        const wrapper = createElement("div", "role");
+        const title = createElement("div", "timeline-role", role.title);
+        if (role.end === null) title.append(createElement("span", "badge", "Current"));
+        wrapper.append(title);
+
+        if (role.focus) wrapper.append(createElement("div", "role-focus", role.focus));
+        if (showDates) {
+          wrapper.append(
+            createElement(
+              "div",
+              "role-dates",
+              `${formatMonth(role.start)} – ${formatMonth(role.end)} · ${formatTenure(role.start, role.end)}`
+            )
+          );
+        }
+        if (role.tech.length) wrapper.append(createElement("div", "role-tech", role.tech.join(" · ")));
+        if (role.summary) wrapper.append(createElement("p", "", role.summary));
+
+        if (role.points.length) {
+          const list = createElement("ul", "detail-list");
+          list.replaceChildren(...role.points.map((point) => createElement("li", "", point)));
+          wrapper.append(list);
+        }
+
+        if (role.outcomes.length) {
+          const metrics = createElement("div", "timeline-metrics");
+          metrics.replaceChildren(...role.outcomes.map((outcome) => createElement("span", "", outcome)));
+          wrapper.append(metrics);
+        }
+        return wrapper;
+      };
+
+      /** One card per company; companies with several roles list them as a progression inside the card. */
+      const renderExperience = (content) => {
+        const container = mount("experience-timeline");
+        if (!container) return;
+        container.replaceChildren(
+          ...content.experience.map((company) => {
+            const newest = company.roles[0];
+            const oldest = company.roles[company.roles.length - 1];
+            const article = createElement("article", newest.end === null ? "timeline-item is-current" : "timeline-item");
+
+            const header = createElement("div", "timeline-header");
+            const meta = createElement("div", "timeline-meta");
+            meta.append(createMetaItem("calendar", `${formatMonth(oldest.start)} – ${formatMonth(newest.end)}`));
+            if (company.location) meta.append(createMetaItem("pin", company.location));
+            header.append(
+              meta,
+              createElement("h3", "", company.company),
+              createElement("div", "timeline-tenure", formatTenure(oldest.start, newest.end))
+            );
+
+            const contentPanel = createElement("div", "timeline-content");
+            const showDates = company.roles.length > 1;
+            contentPanel.append(...company.roles.map((role) => renderRole(role, showDates)));
+
+            article.append(header, contentPanel);
+            return article;
+          })
+        );
+      };
+
+      const renderExpertise = (content) => {
+        const container = mount("expertise-grid");
+        if (!container) return;
+        container.replaceChildren(
+          ...content.expertise.map((category) => {
+            const article = createElement("article", "expertise-card");
+            const tags = createElement("div", "tag-list");
+            tags.replaceChildren(...category.items.map((item) => createElement("span", "", item)));
+            const heading = createElement("h3");
+            heading.append(createIcon(category.icon || "layers"), createElement("span", "", category.title));
+            article.append(heading, tags);
+            return article;
+          })
+        );
+      };
+
+      const renderProjects = (content) => {
+        const container = mount("project-grid");
+        if (!container) return;
+        container.replaceChildren(
+          ...content.featuredWork.map((project) => {
+            const article = createElement("article", "project-card");
+            article.append(createElement("h3", "", project.title));
+
+            // A description list fits label/value pairs; a <section> per pair would add unnamed regions.
+            const facts = createElement("dl", "project-facts");
+            [
+              ["target", "Problem", project.problem],
+              ["wrench", "Engineering contribution", project.contribution],
+              ["scale", "Scale", project.scale],
+              ["trend", "Outcome", project.outcome]
+            ].forEach(([iconName, label, text]) => {
+              const term = createElement("dt", "project-label");
+              term.append(createIcon(iconName), createElement("span", "", label));
+              const group = document.createElement("div");
+              group.append(term, createElement("dd", "", text));
+              facts.append(group);
+            });
+            article.append(facts);
+            return article;
+          })
+        );
+      };
+
+      const renderAiNative = (content) => {
+        const summary = mount("ai-summary");
+        const points = mount("ai-points");
+        if (!summary || !points) return;
+        summary.textContent = content.aiNative.summary;
+        points.replaceChildren(...content.aiNative.points.map((point) => createElement("li", "", point)));
+      };
+
+      const renderPhilosophy = (content) => {
+        const container = mount("principle-list");
+        if (!container) return;
+        container.replaceChildren(
+          ...content.philosophy.map((item) => {
+            const listItem = createElement("li");
+            listItem.append(createElement("strong", "", `${item.title}.`), document.createTextNode(` ${item.text}`));
+            return listItem;
+          })
+        );
+      };
+
+      const renderEducation = (content) => {
+        const container = mount("education-card");
+        if (!container) return;
+        const heading = createElement("h3");
+        heading.append(createIcon("cap"), createElement("span", "", content.education.degree));
+        const certHeading = createElement("h3", "cert-heading");
+        certHeading.append(createIcon("trophy"), createElement("span", "", "Certifications"));
+        const certs = createElement("ul", "cert-list");
+        certs.replaceChildren(...content.certifications.map((name) => createElement("li", "", name)));
+        container.replaceChildren(
+          heading,
+          createElement("p", "", `${content.education.school} · ${content.education.years}`),
+          certHeading,
+          certs
+        );
+      };
+
+      const renderContact = (content) => {
+        const container = mount("contact-links");
+        if (!container) return;
+
+        const createLink = (href, text, variant, iconName) => {
+          const link = createElement("a", `button button-${variant}`);
+          link.href = href;
+          link.append(createIcon(iconName), createElement("span", "", text));
+          if (isExternalUrl(href)) {
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+          }
+          return link;
+        };
+
+        // Email is the primary call to action; the profiles are secondary.
+        container.replaceChildren(
+          createLink(`mailto:${content.contact.email}`, content.contact.email, "primary", "mail"),
+          createLink(content.contact.linkedin, "LinkedIn", "secondary", "linkedin"),
+          createLink(content.contact.github, "GitHub", "secondary", "github")
+        );
+      };
+
+      const readThemePreference = () => {
+        try {
+          const stored = localStorage.getItem(THEME_STORAGE_KEY);
+          return THEME_SEQUENCE.includes(stored) ? stored : "system";
+        } catch (error) {
+          return "system"; // Storage blocked (private mode, sandboxed iframe).
+        }
+      };
+
+      const writeThemePreference = (preference) => {
+        try {
+          localStorage.setItem(THEME_STORAGE_KEY, preference);
+        } catch (error) {
+          // Preference cannot be persisted; the theme still applies for this page view.
+        }
+      };
+
+      const setupThemeToggle = () => {
+        const button = document.getElementById("theme-toggle");
+        const icon = document.getElementById("theme-toggle-icon");
+        const darkScheme = window.matchMedia(DARK_SCHEME_QUERY);
+        let preference = readThemePreference();
+
+        const applyTheme = () => {
+          const resolvedTheme = preference === "system" ? (darkScheme.matches ? "dark" : "light") : preference;
+          document.documentElement.dataset.theme = resolvedTheme;
+
+          const themeColor = document.querySelector('meta[name="theme-color"]');
+          if (themeColor) themeColor.setAttribute("content", THEME_COLORS[resolvedTheme]);
+
+          if (button && icon) {
+            icon.textContent = THEME_ICONS[preference];
+            const label = `Colour theme: ${preference}. Activate to switch.`;
+            button.setAttribute("aria-label", label);
+            button.setAttribute("title", label);
+          }
+        };
+
+        applyTheme();
+
+        // Keep "system" in step with the OS while the page is open.
+        onMediaChange(darkScheme, () => {
+          if (preference === "system") applyTheme();
+        });
+
+        if (!button) return;
+        button.addEventListener("click", () => {
+          const nextIndex = (THEME_SEQUENCE.indexOf(preference) + 1) % THEME_SEQUENCE.length;
+          preference = THEME_SEQUENCE[nextIndex];
+          writeThemePreference(preference);
+          applyTheme();
+        });
+      };
+
+      const setupNavigation = () => {
+        const toggle = document.getElementById("nav-toggle");
+        const nav = document.getElementById("site-nav");
+        if (!toggle || !nav) return;
+
+        const isOpen = () => toggle.getAttribute("aria-expanded") === "true";
+        const setOpen = (open) => {
+          nav.dataset.open = String(open);
+          toggle.setAttribute("aria-expanded", String(open));
+          toggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+        };
+
+        setOpen(false);
+        toggle.addEventListener("click", () => setOpen(!isOpen()));
+
+        nav.addEventListener("click", (event) => {
+          if (event.target instanceof Element && event.target.closest("a")) setOpen(false);
+        });
+
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && isOpen()) {
+            setOpen(false);
+            toggle.focus();
+          }
+        });
+
+        document.addEventListener("click", (event) => {
+          if (!isOpen() || !(event.target instanceof Element)) return;
+          if (!event.target.closest("#site-nav") && !event.target.closest("#nav-toggle")) setOpen(false);
+        });
+
+        // Returning to the desktop layout must not leave the menu in an "open" state.
+        const desktop = window.matchMedia(DESKTOP_QUERY);
+        onMediaChange(desktop, () => {
+          if (desktop.matches) setOpen(false);
+        });
+      };
+
+      const setupScrollSpy = () => {
+        const links = Array.from(document.querySelectorAll('.site-nav a[href^="#"]'));
+        const sections = links
+          .map((link) => document.getElementById(link.getAttribute("href").slice(1)))
+          .filter(Boolean);
+        if (!sections.length || !("IntersectionObserver" in window)) return;
+
+        const ratios = new Map();
+        const highlight = () => {
+          let currentId = null;
+          let bestRatio = 0;
+          ratios.forEach((ratio, id) => {
+            if (ratio > bestRatio) {
+              bestRatio = ratio;
+              currentId = id;
+            }
+          });
+          links.forEach((link) => {
+            if (currentId && link.getAttribute("href") === `#${currentId}`) {
+              link.setAttribute("aria-current", "true");
+            } else {
+              link.removeAttribute("aria-current");
+            }
+          });
+        };
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              ratios.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
+            });
+            highlight();
+          },
+          { rootMargin: "-20% 0px -45% 0px", threshold: [0, 0.2, 0.5, 0.8, 1] }
+        );
+        sections.forEach((section) => observer.observe(section));
+      };
+
+      /** Fades sections and cards in as they scroll into view, staggered within each group. */
+      const setupReveal = () => {
+        const elements = Array.from(document.querySelectorAll(REVEAL_SELECTOR));
+        const show = (element) => {
+          element.classList.add("is-visible");
+          element.querySelectorAll(".metric-value").forEach(countUp);
+        };
+
+        if (!("IntersectionObserver" in window)) {
+          elements.forEach(show);
+          return;
+        }
+
+        elements.forEach((element) => {
+          const index = Array.prototype.indexOf.call(element.parentElement.children, element);
+          element.style.setProperty("--delay", `${Math.min(index, 6) * 70}ms`);
+          element.classList.add("reveal");
+        });
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              show(entry.target);
+              observer.unobserve(entry.target);
+            });
+          },
+          { rootMargin: "0px 0px -8% 0px", threshold: 0.12 }
+        );
+        elements.forEach((element) => observer.observe(element));
+      };
+
+      const setupScrollProgress = () => {
+        const bar = document.getElementById("scroll-progress");
+        if (!bar) return;
+        let queued = false;
+        const update = () => {
+          queued = false;
+          const max = document.documentElement.scrollHeight - window.innerHeight;
+          bar.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+        };
+        window.addEventListener(
+          "scroll",
+          () => {
+            if (queued) return;
+            queued = true;
+            requestAnimationFrame(update);
+          },
+          { passive: true }
+        );
+        update();
+      };
+
+      const BOT_PHRASES = [
+        "Drafting a spec with SpecKit…",
+        "Pairing with Claude Code on a refactor…",
+        "Writing the test first…",
+        "Shipping a Lambda to AWS…",
+        "Reviewing a pull request…",
+        "Automating the boring parts…",
+        `${yearsSince(CAREER_START)}+ years in. Still learning.`
+      ];
+
+      /** Hero robot: types status lines, mouth moves while typing, eyes follow the pointer. */
+      const setupBot = () => {
+        const bot = document.getElementById("bot");
+        const text = document.getElementById("bot-text");
+        const eyes = document.getElementById("bot-eyes");
+        if (!bot || !text || !eyes) return;
+
+        if (REDUCED_MOTION.matches) {
+          text.textContent = BOT_PHRASES[0];
+          return;
+        }
+
+        let phrase = 0;
+        let chars = 0;
+        let deleting = false;
+        const type = () => {
+          const current = BOT_PHRASES[phrase];
+          chars += deleting ? -1 : 1;
+          text.textContent = current.slice(0, chars);
+          bot.classList.toggle("is-talking", !deleting && chars < current.length);
+
+          let delay = deleting ? 18 : 40 + Math.random() * 45;
+          if (!deleting && chars === current.length) {
+            deleting = true;
+            delay = 2200;
+          } else if (deleting && chars === 0) {
+            deleting = false;
+            phrase = (phrase + 1) % BOT_PHRASES.length;
+            delay = 450;
+          }
+          setTimeout(type, delay);
+        };
+        type();
+
+        let pointer = null;
+        const look = () => {
+          const box = bot.getBoundingClientRect();
+          const dx = pointer.x - (box.left + box.width / 2);
+          const dy = pointer.y - (box.top + box.height / 2);
+          const distance = Math.hypot(dx, dy) || 1;
+          const reach = Math.min(1, distance / 250) * 4; // viewBox units the pupils may travel
+          eyes.setAttribute("transform", `translate(${((dx / distance) * reach).toFixed(2)} ${((dy / distance) * reach).toFixed(2)})`);
+          pointer = null;
+        };
+        window.addEventListener(
+          "pointermove",
+          (event) => {
+            if (pointer) return;
+            pointer = { x: event.clientX, y: event.clientY };
+            requestAnimationFrame(look);
+          },
+          { passive: true }
+        );
+      };
+
+      /** Drifting neural network behind the AI-native section; links reach toward the pointer. */
+      const setupNeuralCanvas = () => {
+        const canvas = document.getElementById("neural-canvas");
+        const context = canvas && canvas.getContext && canvas.getContext("2d");
+        if (!context) return;
+
+        const section = canvas.parentElement;
+        const LINK_DISTANCE = 140;
+        const POINTER_DISTANCE = 180;
+        let width = 0;
+        let height = 0;
+        let nodes = [];
+        let signals = [];
+        let pointer = null;
+        let visible = false;
+        let frameId = 0;
+        let frameCount = 0;
+
+        const resize = () => {
+          const ratio = Math.min(window.devicePixelRatio || 1, 2);
+          width = section.clientWidth;
+          height = section.clientHeight;
+          canvas.width = Math.round(width * ratio);
+          canvas.height = Math.round(height * ratio);
+          context.setTransform(ratio, 0, 0, ratio, 0, 0);
+          const count = Math.round(Math.min(70, (width * height) / 12000));
+          nodes = Array.from({ length: count }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.4,
+            vy: (Math.random() - 0.5) * 0.4
+          }));
+          signals = [];
+          draw();
+        };
+
+        const spawnSignal = () => {
+          const from = nodes[Math.floor(Math.random() * nodes.length)];
+          const to = nodes.find((node) => node !== from && Math.hypot(node.x - from.x, node.y - from.y) < LINK_DISTANCE);
+          if (to) signals.push({ from, to, progress: 0 });
+        };
+
+        const draw = () => {
+          const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
+          context.clearRect(0, 0, width, height);
+          context.strokeStyle = accent;
+          context.fillStyle = accent;
+          context.lineWidth = 1;
+
+          for (let i = 0; i < nodes.length; i += 1) {
+            for (let j = i + 1; j < nodes.length; j += 1) {
+              const distance = Math.hypot(nodes[i].x - nodes[j].x, nodes[i].y - nodes[j].y);
+              if (distance < LINK_DISTANCE) {
+                context.globalAlpha = (1 - distance / LINK_DISTANCE) * 0.45;
+                context.beginPath();
+                context.moveTo(nodes[i].x, nodes[i].y);
+                context.lineTo(nodes[j].x, nodes[j].y);
+                context.stroke();
+              }
+            }
+            if (pointer) {
+              const distance = Math.hypot(nodes[i].x - pointer.x, nodes[i].y - pointer.y);
+              if (distance < POINTER_DISTANCE) {
+                context.globalAlpha = (1 - distance / POINTER_DISTANCE) * 0.6;
+                context.beginPath();
+                context.moveTo(nodes[i].x, nodes[i].y);
+                context.lineTo(pointer.x, pointer.y);
+                context.stroke();
+              }
+            }
+          }
+
+          context.globalAlpha = 0.75;
+          nodes.forEach((node) => {
+            context.beginPath();
+            context.arc(node.x, node.y, 2, 0, Math.PI * 2);
+            context.fill();
+          });
+
+          context.globalAlpha = 1;
+          signals.forEach((signal) => {
+            const x = signal.from.x + (signal.to.x - signal.from.x) * signal.progress;
+            const y = signal.from.y + (signal.to.y - signal.from.y) * signal.progress;
+            context.beginPath();
+            context.arc(x, y, 3, 0, Math.PI * 2);
+            context.fill();
+          });
+        };
+
+        const step = () => {
+          frameId = 0;
+          if (!visible || document.hidden) return;
+          nodes.forEach((node) => {
+            node.x += node.vx;
+            node.y += node.vy;
+            if (node.x < 0 || node.x > width) node.vx *= -1;
+            if (node.y < 0 || node.y > height) node.vy *= -1;
+          });
+          frameCount += 1;
+          if (frameCount % 20 === 0 && signals.length < 12) spawnSignal();
+          signals.forEach((signal) => {
+            signal.progress += 0.025;
+          });
+          signals = signals.filter((signal) => signal.progress < 1);
+          draw();
+          frameId = requestAnimationFrame(step);
+        };
+
+        const start = () => {
+          if (!frameId && !REDUCED_MOTION.matches) frameId = requestAnimationFrame(step);
+        };
+
+        resize();
+        if ("ResizeObserver" in window) new ResizeObserver(resize).observe(section);
+        if (REDUCED_MOTION.matches) return; // One static frame is enough.
+
+        section.addEventListener("pointermove", (event) => {
+          const box = section.getBoundingClientRect();
+          pointer = { x: event.clientX - box.left, y: event.clientY - box.top };
+        });
+        section.addEventListener("pointerleave", () => {
+          pointer = null;
+        });
+
+        // Only animate while the section is on screen and the tab is visible.
+        if ("IntersectionObserver" in window) {
+          new IntersectionObserver(([entry]) => {
+            visible = entry.isIntersecting;
+            if (visible) start();
+          }).observe(section);
+        } else {
+          visible = true;
+          start();
+        }
+        document.addEventListener("visibilitychange", start);
+      };
+
+      const renderContent = (content) => {
+        renderHeroMetrics(content);
+        renderAbout(content);
+        renderAchievements(content);
+        renderExperience(content);
+        renderExpertise(content);
+        renderProjects(content);
+        renderAiNative(content);
+        renderPhilosophy(content);
+        renderEducation(content);
+        renderContact(content);
+      };
+
+      const init = () => {
+        // Chrome and navigation work regardless of whether the content rendered.
+        setupThemeToggle();
+        setupNavigation();
+        setupScrollProgress();
+        setupBot();
+        setupNeuralCanvas();
+
+        const year = document.getElementById("current-year");
+        if (year) year.textContent = new Date().getFullYear();
+        document.querySelectorAll("[data-years]").forEach((element) => {
+          element.textContent = `${yearsSince(CAREER_START)}+`;
+        });
+
+        try {
+          renderContent(siteContent);
+        } catch (error) {
+          console.error("Failed to render profile content.", error);
+          showContentError();
+          return;
+        }
+
+        document.querySelectorAll("#hero-metrics dd").forEach(countUp);
+        setupScrollSpy();
+        setupReveal();
+      };
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    </script>
   </body>
 </html>
