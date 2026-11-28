@@ -662,6 +662,12 @@
         max-width: 46ch;
       }
 
+      /* Full-width sections: span the row and fill lines rather than balancing them short. */
+      .container > .section-intro h2 {
+        max-width: none;
+        text-wrap: pretty;
+      }
+
       .prose {
         display: grid;
         gap: 1rem;
@@ -1144,6 +1150,200 @@
         animation: caret 1s steps(1) infinite;
       }
 
+      /* Floating navigation guide, bottom-right on every screen. */
+      .guide {
+        position: fixed;
+        right: 1.25rem;
+        bottom: 1.25rem;
+        z-index: 30;
+        display: flex;
+        align-items: flex-end;
+        gap: 0.6rem;
+        pointer-events: none;
+      }
+
+      .guide[hidden] {
+        display: none;
+      }
+
+      .guide > * {
+        pointer-events: auto;
+      }
+
+      .guide-bubble {
+        position: relative;
+        width: min(17.5rem, calc(100vw - 7rem));
+        padding: 0.85rem 0.95rem;
+        border: 1px solid var(--border);
+        border-radius: 1rem 1rem 0.3rem 1rem;
+        background: var(--bg-elevated);
+        -webkit-backdrop-filter: blur(14px);
+        backdrop-filter: blur(14px);
+        box-shadow: var(--shadow);
+        font-size: 0.9rem;
+        transform-origin: 100% 100%;
+        transition:
+          opacity 200ms ease,
+          transform 260ms var(--ease-out),
+          visibility 200ms ease;
+      }
+
+      .guide:not([data-open="true"]) .guide-bubble {
+        opacity: 0;
+        visibility: hidden;
+        transform: scale(0.9) translateY(8px);
+      }
+
+      .guide-text {
+        margin: 0 1.4rem 0.65rem 0;
+        color: var(--text);
+        line-height: 1.45;
+      }
+
+      .guide-text.is-new {
+        animation: fade-up 350ms var(--ease-out);
+      }
+
+      .guide-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+      }
+
+      .guide-next,
+      .guide-sections {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2rem;
+        padding: 0.3rem 0.8rem;
+        border-radius: 999px;
+        font: inherit;
+        font-size: 0.82rem;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        transition: transform 200ms var(--ease-out);
+      }
+
+      .guide-next {
+        background: var(--heading);
+        color: var(--bg);
+      }
+
+      .guide-sections {
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--heading);
+      }
+
+      .guide-next:hover,
+      .guide-sections:hover {
+        transform: translateY(-1px);
+      }
+
+      .guide-close {
+        position: absolute;
+        top: 0.3rem;
+        right: 0.3rem;
+        width: 1.75rem;
+        height: 1.75rem;
+        border: 0;
+        border-radius: 999px;
+        background: transparent;
+        color: var(--text-muted);
+        font-size: 1.15rem;
+        line-height: 1;
+        cursor: pointer;
+      }
+
+      .guide-close:hover {
+        background: var(--accent-soft);
+        color: var(--heading);
+      }
+
+      .guide-menu {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.2rem;
+        margin-top: 0.65rem;
+        padding-top: 0.65rem;
+        border-top: 1px solid var(--border);
+      }
+
+      .guide-menu[hidden] {
+        display: none;
+      }
+
+      .guide-menu a {
+        padding: 0.3rem 0.5rem;
+        border-radius: 0.5rem;
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        text-decoration: none;
+      }
+
+      .guide-menu a:hover,
+      .guide-menu a[aria-current="true"] {
+        background: var(--accent-soft);
+        color: var(--heading);
+      }
+
+      .guide-toggle {
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        width: 4.25rem;
+        height: 4.25rem;
+        padding: 0;
+        border: 1px solid var(--border);
+        border-radius: 50%;
+        background: var(--bg-elevated);
+        box-shadow: var(--shadow);
+        cursor: pointer;
+      }
+
+      .guide-toggle .bot {
+        width: 3.1rem;
+        height: 3.1rem;
+      }
+
+      .guide-toggle.is-hopping .bot {
+        animation: guide-hop 650ms var(--ease-out);
+      }
+
+      /* A soft ring invites a click while the bubble is hidden. */
+      .guide:not([data-open="true"]) .guide-toggle {
+        animation: ring 2.4s ease-out infinite;
+      }
+
+      /* Keeps the footer clear of the guide once scrolled to the bottom. */
+      .site-footer {
+        padding-bottom: 5.5rem;
+      }
+
+      @keyframes guide-hop {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0);
+        }
+        30% {
+          transform: translateY(-10px) rotate(-6deg);
+        }
+        60% {
+          transform: translateY(0) rotate(4deg);
+        }
+      }
+
+      @keyframes ring {
+        0% {
+          box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent);
+        }
+        70%,
+        100% {
+          box-shadow: 0 0 0 0.9rem transparent;
+        }
+      }
+
       /* Neural network drawn behind the AI-native section. */
       .neural-canvas {
         position: absolute;
@@ -1411,7 +1611,8 @@
         }
 
         .bot-row,
-        .neural-canvas {
+        .neural-canvas,
+        .guide {
           display: none !important;
         }
 
@@ -1674,7 +1875,7 @@
                     <rect class="bot-shell" x="95" y="47" width="9" height="20" rx="3" />
                     <rect class="bot-shell" x="24" y="30" width="72" height="56" rx="18" />
                     <rect class="bot-screen" x="33" y="40" width="54" height="36" rx="11" />
-                    <g id="bot-eyes">
+                    <g class="bot-eyes">
                       <g class="bot-blink">
                         <ellipse class="bot-eye" cx="49" cy="56" rx="5" ry="6.5" />
                         <ellipse class="bot-eye" cx="71" cy="56" rx="5" ry="6.5" />
@@ -1829,6 +2030,46 @@
           <a href="mailto:ajindorkar@gmail.com">ajindorkar@gmail.com</a>
         </div>
       </footer>
+
+      <!-- Floating guide: tells visitors where they are and where to go next. Shown by JavaScript. -->
+      <aside class="guide" id="guide" aria-label="Page guide" hidden>
+        <div class="guide-bubble">
+          <button class="guide-close" id="guide-close" type="button" aria-label="Hide page guide">×</button>
+          <p class="guide-text" id="guide-text"></p>
+          <div class="guide-actions">
+            <a class="guide-next" id="guide-next" href="#about"></a>
+            <button
+              class="guide-sections"
+              id="guide-sections"
+              type="button"
+              aria-expanded="false"
+              aria-controls="guide-menu"
+            >
+              Sections
+            </button>
+          </div>
+          <nav class="guide-menu" id="guide-menu" aria-label="Jump to section" hidden></nav>
+        </div>
+        <button class="guide-toggle" id="guide-toggle" type="button" aria-expanded="true" aria-label="Hide page guide">
+          <svg class="bot" viewBox="10 4 100 88" aria-hidden="true" focusable="false">
+            <g class="bot-head">
+              <line class="bot-line" x1="60" y1="16" x2="60" y2="30" />
+              <circle class="bot-antenna" cx="60" cy="13" r="5" />
+              <rect class="bot-shell" x="16" y="47" width="9" height="20" rx="3" />
+              <rect class="bot-shell" x="95" y="47" width="9" height="20" rx="3" />
+              <rect class="bot-shell" x="24" y="30" width="72" height="56" rx="18" />
+              <rect class="bot-screen" x="33" y="40" width="54" height="36" rx="11" />
+              <g class="bot-eyes">
+                <g class="bot-blink">
+                  <ellipse class="bot-eye" cx="49" cy="56" rx="5" ry="6.5" />
+                  <ellipse class="bot-eye" cx="71" cy="56" rx="5" ry="6.5" />
+                </g>
+              </g>
+              <path class="bot-mouth" d="M53 67 Q60 72 67 67" />
+            </g>
+          </svg>
+        </button>
+      </aside>
     </div>
 
     <script>
@@ -2611,12 +2852,11 @@
         `${yearsSince(CAREER_START)}+ years in. Still learning.`
       ];
 
-      /** Hero robot: types status lines, mouth moves while typing, eyes follow the pointer. */
+      /** Hero robot: types status lines and its mouth moves while typing. */
       const setupBot = () => {
         const bot = document.getElementById("bot");
         const text = document.getElementById("bot-text");
-        const eyes = document.getElementById("bot-eyes");
-        if (!bot || !text || !eyes) return;
+        if (!bot || !text) return;
 
         if (REDUCED_MOTION.matches) {
           text.textContent = BOT_PHRASES[0];
@@ -2644,15 +2884,27 @@
           setTimeout(type, delay);
         };
         type();
+      };
+
+      /** Every robot's pupils follow the pointer. */
+      const setupBotEyes = () => {
+        const robots = Array.from(document.querySelectorAll(".bot-eyes")).map((eyes) => ({
+          eyes,
+          svg: eyes.closest("svg")
+        }));
+        if (!robots.length || REDUCED_MOTION.matches) return;
 
         let pointer = null;
         const look = () => {
-          const box = bot.getBoundingClientRect();
-          const dx = pointer.x - (box.left + box.width / 2);
-          const dy = pointer.y - (box.top + box.height / 2);
-          const distance = Math.hypot(dx, dy) || 1;
-          const reach = Math.min(1, distance / 250) * 4; // viewBox units the pupils may travel
-          eyes.setAttribute("transform", `translate(${((dx / distance) * reach).toFixed(2)} ${((dy / distance) * reach).toFixed(2)})`);
+          robots.forEach(({ eyes, svg }) => {
+            const box = svg.getBoundingClientRect();
+            if (!box.width) return; // hidden robot
+            const dx = pointer.x - (box.left + box.width / 2);
+            const dy = pointer.y - (box.top + box.height / 2);
+            const distance = Math.hypot(dx, dy) || 1;
+            const reach = Math.min(1, distance / 250) * 4; // viewBox units the pupils may travel
+            eyes.setAttribute("transform", `translate(${((dx / distance) * reach).toFixed(2)} ${((dy / distance) * reach).toFixed(2)})`);
+          });
           pointer = null;
         };
         window.addEventListener(
@@ -2664,6 +2916,142 @@
           },
           { passive: true }
         );
+      };
+
+      const GUIDE_STOPS = [
+        { id: "top", label: "Top", tip: "Hi! I'm the guide bot. Let me show you around Anil's profile." },
+        { id: "about", label: "About", tip: "This is Anil's story: from developer to leader and back to hands-on engineering." },
+        { id: "achievements", label: "Highlights", tip: "Measured outcomes. Every number here comes from real projects." },
+        { id: "experience", label: "Experience", tip: `${yearsSince(CAREER_START)}+ years of experience, newest role first.` },
+        { id: "expertise", label: "Expertise", tip: "The tech toolbox, grouped by area." },
+        { id: "featured-work", label: "Work", tip: "Selected projects: the problem, the contribution, the scale and the outcome." },
+        { id: "ai-native", label: "AI-Native", tip: "Move your cursor over the neural network behind this section." },
+        { id: "philosophy", label: "Philosophy", tip: "The principles behind the engineering." },
+        { id: "contact", label: "Contact", tip: "That's the tour! Say hello, or head back up." }
+      ];
+
+      /** The last stop whose section has reached 40% down the viewport; the final stop at the very bottom. */
+      const currentGuideStop = () => {
+        const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+        if (atBottom) return GUIDE_STOPS[GUIDE_STOPS.length - 1];
+        const line = window.innerHeight * 0.4;
+        let current = GUIDE_STOPS[0];
+        GUIDE_STOPS.slice(1).forEach((stop) => {
+          const section = document.getElementById(stop.id);
+          if (section && section.getBoundingClientRect().top <= line) current = stop;
+        });
+        return current;
+      };
+
+      /** Floating guide bot: says where you are, offers the next section and a jump menu. */
+      const setupGuide = () => {
+        const guide = document.getElementById("guide");
+        const toggle = document.getElementById("guide-toggle");
+        const close = document.getElementById("guide-close");
+        const text = document.getElementById("guide-text");
+        const next = document.getElementById("guide-next");
+        const sectionsButton = document.getElementById("guide-sections");
+        const menu = document.getElementById("guide-menu");
+        if (!guide || !toggle || !close || !text || !next || !sectionsButton || !menu) return;
+
+        menu.replaceChildren(
+          ...GUIDE_STOPS.map((stop) => {
+            const link = createElement("a", "", stop.label);
+            link.href = `#${stop.id}`;
+            return link;
+          })
+        );
+        guide.hidden = false;
+
+        const setMenu = (open) => {
+          menu.hidden = !open;
+          sectionsButton.setAttribute("aria-expanded", String(open));
+        };
+        const setOpen = (open) => {
+          guide.dataset.open = String(open);
+          toggle.setAttribute("aria-expanded", String(open));
+          toggle.setAttribute("aria-label", open ? "Hide page guide" : "Show page guide");
+          if (!open) setMenu(false);
+        };
+
+        // On small screens the bubble would cover content, so it starts tucked away.
+        setOpen(window.matchMedia("(min-width: 641px)").matches);
+        setMenu(false);
+
+        toggle.addEventListener("click", () => setOpen(guide.dataset.open !== "true"));
+        close.addEventListener("click", () => {
+          setOpen(false);
+          toggle.focus();
+        });
+        sectionsButton.addEventListener("click", () => setMenu(menu.hidden));
+        menu.addEventListener("click", (event) => {
+          if (event.target instanceof Element && event.target.closest("a")) setMenu(false);
+        });
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && !menu.hidden) {
+            setMenu(false);
+            sectionsButton.focus();
+          }
+        });
+
+        // Restarting a CSS animation needs a reflow between removing and re-adding the class.
+        const replay = (element, className) => {
+          element.classList.remove(className);
+          element.getBoundingClientRect();
+          element.classList.add(className);
+        };
+
+        let currentId = null;
+        let queued = false;
+        // Short sections at the bottom never reach the 40% line, so a jump target wins until the visitor scrolls by hand.
+        let pinnedId = null;
+        const update = () => {
+          queued = false;
+          const stop = GUIDE_STOPS.find((candidate) => candidate.id === pinnedId) || currentGuideStop();
+          if (stop.id === currentId) return;
+          const isFirstUpdate = currentId === null;
+          currentId = stop.id;
+
+          const following = GUIDE_STOPS[GUIDE_STOPS.indexOf(stop) + 1];
+          text.textContent = stop.tip;
+          next.href = following ? `#${following.id}` : "#top";
+          next.textContent = following ? `Next: ${following.label} ↓` : "Back to top ↑";
+          menu.querySelectorAll("a").forEach((link) => {
+            if (link.getAttribute("href") === `#${stop.id}`) {
+              link.setAttribute("aria-current", "true");
+            } else {
+              link.removeAttribute("aria-current");
+            }
+          });
+
+          if (!isFirstUpdate) {
+            replay(text, "is-new");
+            replay(toggle, "is-hopping");
+          }
+        };
+
+        window.addEventListener(
+          "scroll",
+          () => {
+            if (queued) return;
+            queued = true;
+            requestAnimationFrame(update);
+          },
+          { passive: true }
+        );
+        window.addEventListener("resize", update);
+        document.addEventListener("click", (event) => {
+          const link = event.target instanceof Element && event.target.closest('a[href^="#"]');
+          if (!link) return;
+          pinnedId = link.getAttribute("href").slice(1);
+          requestAnimationFrame(update);
+        });
+        ["wheel", "touchstart", "keydown"].forEach((type) => {
+          window.addEventListener(type, () => {
+            pinnedId = null;
+          }, { passive: true });
+        });
+        update();
       };
 
       /** Drifting neural network behind the AI-native section; links reach toward the pointer. */
@@ -2822,6 +3210,7 @@
         setupNavigation();
         setupScrollProgress();
         setupBot();
+        setupBotEyes();
         setupNeuralCanvas();
 
         const year = document.getElementById("current-year");
@@ -2841,6 +3230,7 @@
         document.querySelectorAll("#hero-metrics dd").forEach(countUp);
         setupScrollSpy();
         setupReveal();
+        setupGuide();
       };
 
       if (document.readyState === "loading") {
