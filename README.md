@@ -16,10 +16,7 @@ Then open `http://localhost:4173`.
 
 ## Project structure
 
-- `index.html` — page structure, metadata and semantic sections
-- `styles.css` — responsive styling and theme tokens
-- `script.js` — client-side rendering, theme toggle, mobile navigation and scroll spy
-- `profile.js` — structured professional content used by the page
+- `index.html` — the whole site in one file: markup, styles (`<style>`), profile content and behaviour (`<script>`)
 - `404.html` — self-contained not-found page for GitHub Pages
 - `favicon.svg` / `apple-touch-icon.png` — site icons
 - `og-image.png` — social sharing preview (1200×630)
@@ -27,9 +24,13 @@ Then open `http://localhost:4173`.
 
 ## Editing content
 
-All copy lives in `profile.js` under `window.siteContent`; `script.js` renders it into the
-containers declared in `index.html`. To change a role, metric or project, edit `profile.js`
-only — no markup changes are needed.
+All copy lives in the `siteContent` object near the top of the `<script>` block at the end of
+`index.html`. To change a role, metric or project, edit that object; no markup changes are needed.
+Years of experience are calculated in the browser from `CAREER_START` (January 2008), so they
+update on their own each year.
+
+Because everything is in `index.html`, you can copy that one file to another host. Copy the icons,
+`og-image.png` and `404.html` alongside it if you want those too.
 
 ## Theming
 
@@ -58,5 +59,3 @@ To move from the GitHub Pages URL to a custom domain later:
 4. Update the absolute URLs in `sitemap.xml`, `robots.txt` and `404.html`.
 
 The site uses relative asset paths, so switching to a custom domain later is straightforward.
-
-## Github pages deployment
