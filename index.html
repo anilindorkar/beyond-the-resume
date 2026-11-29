@@ -1344,6 +1344,301 @@
         }
       }
 
+      /* "Built with AI" cards: tiny terminal windows, dark in both themes. */
+      .ai-builds {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(21rem, 100%), 1fr));
+        gap: 1rem;
+        margin-top: 0.5rem;
+      }
+
+      .ai-build {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        border-radius: 1.1rem;
+        background: #0b1120;
+        color: #cbd5e1;
+        box-shadow: var(--shadow);
+        transition:
+          translate 220ms var(--ease-out),
+          border-color 220ms ease;
+      }
+
+      .ai-build:hover {
+        translate: 0 -3px;
+        border-color: color-mix(in srgb, #5eead4 50%, var(--border));
+      }
+
+      .ai-build-bar {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.55rem 0.85rem;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+        background: rgba(148, 163, 184, 0.08);
+      }
+
+      .ai-build-bar i {
+        width: 0.6rem;
+        height: 0.6rem;
+        border-radius: 50%;
+        background: #f87171;
+      }
+
+      .ai-build-bar i:nth-child(2) {
+        background: #fbbf24;
+      }
+
+      .ai-build-bar i:nth-child(3) {
+        background: #34d399;
+      }
+
+      .ai-build-bar code,
+      .term,
+      .agent-list,
+      .term-foot {
+        font-family: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+      }
+
+      .ai-build-bar code {
+        margin-left: auto;
+        color: #64748b;
+        font-size: 0.75rem;
+      }
+
+      .ai-build-body {
+        display: grid;
+        flex: 1;
+        align-content: start;
+        gap: 0.75rem;
+        padding: 1rem 1.1rem 1.2rem;
+      }
+
+      .ai-build h3 {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin: 0;
+        color: #f8fafc;
+        font-size: 1.05rem;
+      }
+
+      .ai-build h3 .icon {
+        width: 1.2rem;
+        height: 1.2rem;
+        color: #5eead4;
+      }
+
+      .ai-build p {
+        margin: 0;
+        color: #94a3b8;
+        font-size: 0.9rem;
+      }
+
+      .term,
+      .agent-list,
+      .pipeline {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        font-size: 0.8rem;
+      }
+
+      .term {
+        gap: 0.55rem;
+      }
+
+      .term li {
+        display: grid;
+        gap: 0.1rem;
+      }
+
+      .term .cmd {
+        color: #5eead4;
+        font-weight: 600;
+      }
+
+      .term .cmd::before {
+        content: "$ ";
+        color: #64748b;
+      }
+
+      .term .out {
+        padding-left: 1.1em;
+        color: #94a3b8;
+      }
+
+      .term .out::before {
+        content: "→ ";
+      }
+
+      .term .more {
+        color: #64748b;
+      }
+
+      /* Commands "type in" one after another once the card scrolls into view. */
+      .js .ai-build .term li {
+        opacity: 0;
+        transform: translateX(-6px);
+        transition:
+          opacity 400ms ease,
+          transform 400ms var(--ease-out);
+        transition-delay: calc(var(--i) * 350ms + 300ms);
+      }
+
+      .js .ai-build.is-visible .term li {
+        opacity: 1;
+        transform: none;
+      }
+
+      .agent-list {
+        gap: 0.4rem;
+      }
+
+      .agent-list li {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding: 0.4rem 0.6rem;
+        border: 1px solid rgba(148, 163, 184, 0.15);
+        border-radius: 0.5rem;
+        background: rgba(148, 163, 184, 0.05);
+        animation: agent-busy 6s infinite;
+        animation-delay: calc(var(--i) * 1s);
+      }
+
+      .agent-name {
+        color: #e2e8f0;
+      }
+
+      .agent-name::before {
+        content: "@";
+        color: #5eead4;
+      }
+
+      .agent-list .is-lead .agent-name {
+        font-weight: 700;
+      }
+
+      .agent-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        color: #34d399;
+        font-size: 0.72rem;
+      }
+
+      .agent-list .is-lead .agent-status {
+        color: #5eead4;
+      }
+
+      .agent-status::before {
+        content: "";
+        width: 0.45rem;
+        height: 0.45rem;
+        border-radius: 50%;
+        background: currentColor;
+        animation: glow 1.8s ease-in-out infinite;
+        animation-delay: calc(var(--i) * 300ms);
+      }
+
+      /* The factory: each stage lights up in turn, then the cycle repeats. */
+      .pipeline {
+        position: relative;
+        gap: 0.35rem;
+        padding-left: 1.2rem;
+        font-size: 0.85rem;
+      }
+
+      .pipeline::before {
+        content: "";
+        position: absolute;
+        left: 0.35rem;
+        top: 0.6rem;
+        bottom: 0.6rem;
+        width: 2px;
+        background: rgba(148, 163, 184, 0.2);
+      }
+
+      .pipeline li {
+        position: relative;
+        padding: 0.35rem 0.6rem;
+        border-radius: 0.5rem;
+        color: #cbd5e1;
+        animation: stage 7.5s infinite;
+        animation-delay: calc(var(--i) * 1.5s);
+      }
+
+      .pipeline li::before {
+        content: "";
+        position: absolute;
+        left: calc(-1.2rem + 0.35rem - 0.3rem + 1px);
+        top: 0.65rem;
+        width: 0.6rem;
+        height: 0.6rem;
+        border-radius: 50%;
+        background: #334155;
+        animation: stage-dot 7.5s infinite;
+        animation-delay: calc(var(--i) * 1.5s);
+      }
+
+      .pipeline strong {
+        color: #f8fafc;
+      }
+
+      .pipeline small {
+        display: block;
+        color: #64748b;
+        font-size: 0.76rem;
+      }
+
+      .term-foot {
+        color: #5eead4;
+        font-size: 0.78rem;
+      }
+
+      @keyframes agent-busy {
+        0%,
+        14% {
+          border-color: rgba(94, 234, 212, 0.6);
+          background: rgba(94, 234, 212, 0.12);
+        }
+        18%,
+        100% {
+          border-color: rgba(148, 163, 184, 0.15);
+          background: rgba(148, 163, 184, 0.05);
+        }
+      }
+
+      @keyframes stage {
+        0%,
+        18% {
+          background: rgba(94, 234, 212, 0.12);
+        }
+        22%,
+        100% {
+          background: transparent;
+        }
+      }
+
+      @keyframes stage-dot {
+        0%,
+        18% {
+          background: #5eead4;
+          box-shadow: 0 0 0 4px rgba(94, 234, 212, 0.25);
+        }
+        22%,
+        100% {
+          background: #334155;
+          box-shadow: none;
+        }
+      }
+
       /* Neural network drawn behind the AI-native section. */
       .neural-canvas {
         position: absolute;
@@ -1580,7 +1875,8 @@
           scroll-behavior: auto !important;
         }
 
-        .js .reveal {
+        .js .reveal,
+        .js .ai-build .term li {
           opacity: 1;
           transform: none;
         }
@@ -1612,8 +1908,20 @@
 
         .bot-row,
         .neural-canvas,
-        .guide {
+        .guide,
+        .ai-build-bar {
           display: none !important;
+        }
+
+        .ai-build,
+        .ai-build * {
+          background: none !important;
+          color: #000000 !important;
+        }
+
+        .js .ai-build .term li {
+          opacity: 1 !important;
+          transform: none !important;
         }
 
         .text-accent {
@@ -1990,6 +2298,7 @@
               <p class="lead" id="ai-summary"></p>
               <ul class="detail-list" id="ai-points"></ul>
             </div>
+            <div class="ai-builds" id="ai-builds"></div>
           </div>
         </section>
 
@@ -2315,6 +2624,43 @@
             "Internal support automation for common product queries"
           ]
         },
+        // What has actually been built with AI; rendered as terminal-style cards in the AI-native section.
+        aiBuilds: {
+          skills: {
+            title: "Claude Code skills",
+            text: "Everyday team rituals turned into one-line commands.",
+            commands: [
+              { name: "/create-sprint-goals", does: "turns cycle commitments into sprint goals" },
+              { name: "/remind-pr-review", does: "nudges reviewers on pull requests waiting for them" },
+              { name: "/chief-of-staff", does: "a daily briefing of what needs attention" }
+            ],
+            more: "+ more skills in the toolbox"
+          },
+          subagents: {
+            title: "Subagents tuned to our stack",
+            text: "A specialist agent for each layer of the stack, so every task lands with the expert for it.",
+            agents: [
+              { name: "orchestrator", status: "routing", lead: true },
+              { name: "dotnet-architect", status: "ready" },
+              { name: "postgresql-expert", status: "ready" },
+              { name: "react-ts-expert", status: "ready" },
+              { name: "aws-serverless", status: "ready" },
+              { name: "newrelic-observability", status: "ready" }
+            ]
+          },
+          factory: {
+            title: "Software factory",
+            text: "A daily pipeline that turns New Relic exceptions into fixes.",
+            stages: [
+              { label: "Detect", detail: "Picks up new exceptions from New Relic" },
+              { label: "Triage", detail: "Works out which ones matter" },
+              { label: "Diagnose", detail: "Traces the root cause in the code" },
+              { label: "Fix", detail: "Writes the change" },
+              { label: "Ship", detail: "Opens a pull request for review" }
+            ],
+            footer: "⟳ runs every day"
+          }
+        },
         philosophy: [
           { title: "Solve the real problem", text: "Start with the business and user need, then choose the right technical approach." },
           { title: "Keep architecture simple and scalable", text: "Prefer designs that are understandable, maintainable and ready to grow." },
@@ -2352,7 +2698,7 @@
       const DARK_SCHEME_QUERY = "(prefers-color-scheme: dark)";
       const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)");
       const REVEAL_SELECTOR =
-        ".section-intro, .achievement-card, .timeline-item, .expertise-card, .project-card, .ai-panel, .principle-list li, .contact-links";
+        ".section-intro, .achievement-card, .timeline-item, .expertise-card, .project-card, .ai-panel, .ai-build, .principle-list li, .contact-links";
       const SVG_NS = "http://www.w3.org/2000/svg";
 
       const isExternalUrl = (href) => href.startsWith("https://") || href.startsWith("http://");
@@ -2607,6 +2953,69 @@
         points.replaceChildren(...content.aiNative.points.map((point) => createElement("li", "", point)));
       };
 
+      /** Terminal-style cards for the skills, subagents and software factory. */
+      const renderAiBuilds = (content) => {
+        const container = mount("ai-builds");
+        if (!container) return;
+        const { skills, subagents, factory } = content.aiBuilds;
+
+        // --i drives each line's CSS animation delay.
+        const staggered = (element, index) => {
+          element.style.setProperty("--i", String(index));
+          return element;
+        };
+
+        const card = (path, iconName, title, text, body) => {
+          const article = createElement("article", "ai-build");
+          const bar = createElement("div", "ai-build-bar");
+          bar.setAttribute("aria-hidden", "true");
+          bar.append(createElement("i"), createElement("i"), createElement("i"), createElement("code", "", path));
+          const heading = createElement("h3");
+          heading.append(createIcon(iconName), createElement("span", "", title));
+          const inner = createElement("div", "ai-build-body");
+          inner.append(heading, createElement("p", "", text), ...body);
+          article.append(bar, inner);
+          return article;
+        };
+
+        const commands = createElement("ul", "term");
+        commands.append(
+          ...skills.commands.map((command, index) => {
+            const line = staggered(createElement("li"), index);
+            line.append(createElement("span", "cmd", command.name), createElement("span", "out", command.does));
+            return line;
+          }),
+          staggered(createElement("li", "more", skills.more), skills.commands.length)
+        );
+
+        const agents = createElement("ul", "agent-list");
+        agents.append(
+          ...subagents.agents.map((agent, index) => {
+            const line = staggered(createElement("li", agent.lead ? "is-lead" : ""), index);
+            line.append(createElement("span", "agent-name", agent.name), createElement("span", "agent-status", agent.status));
+            return line;
+          })
+        );
+
+        const stages = createElement("ol", "pipeline");
+        stages.append(
+          ...factory.stages.map((stage, index) => {
+            const line = staggered(createElement("li"), index);
+            line.append(createElement("strong", "", stage.label), createElement("small", "", stage.detail));
+            return line;
+          })
+        );
+
+        container.replaceChildren(
+          card("~/.claude/skills", "sparkles", skills.title, skills.text, [commands]),
+          card("~/.claude/agents", "users", subagents.title, subagents.text, [agents]),
+          card("factory --daily", "wrench", factory.title, factory.text, [
+            stages,
+            createElement("div", "term-foot", factory.footer)
+          ])
+        );
+      };
+
       const renderPhilosophy = (content) => {
         const container = mount("principle-list");
         if (!container) return;
@@ -2849,6 +3258,9 @@
         "Shipping a Lambda to AWS…",
         "Reviewing a pull request…",
         "Automating the boring parts…",
+        "Dispatching a specialist subagent…",
+        "Turning a New Relic exception into a fix…",
+        "Preparing the chief-of-staff briefing…",
         `${yearsSince(CAREER_START)}+ years in. Still learning.`
       ];
 
@@ -2925,7 +3337,7 @@
         { id: "experience", label: "Experience", tip: `${yearsSince(CAREER_START)}+ years of experience, newest role first.` },
         { id: "expertise", label: "Expertise", tip: "The tech toolbox, grouped by area." },
         { id: "featured-work", label: "Work", tip: "Selected projects: the problem, the contribution, the scale and the outcome." },
-        { id: "ai-native", label: "AI-Native", tip: "Move your cursor over the neural network behind this section." },
+        { id: "ai-native", label: "AI-Native", tip: "Skills, subagents and a daily bug-fixing factory. Hover over the neural network too!" },
         { id: "philosophy", label: "Philosophy", tip: "The principles behind the engineering." },
         { id: "contact", label: "Contact", tip: "That's the tour! Say hello, or head back up." }
       ];
@@ -3199,6 +3611,7 @@
         renderExpertise(content);
         renderProjects(content);
         renderAiNative(content);
+        renderAiBuilds(content);
         renderPhilosophy(content);
         renderEducation(content);
         renderContact(content);
